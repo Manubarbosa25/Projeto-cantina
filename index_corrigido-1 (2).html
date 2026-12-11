@@ -1,0 +1,3265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cantina ON | Cardápio Digital</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+         :root {
+            --vermelho: #ff3b30;
+            --vermelho-escuro: #c91f16;
+            --laranja: #ff8a00;
+            --laranja-claro: #ffb000;
+            --preto: #080808;
+            --preto2: #111111;
+            --preto3: #181818;
+            --branco: #ffffff;
+            --cinza: #a7aaa8;
+            --cinza2: #292929;
+            --borda: #303030;
+            --sombra: #000000;
+        }
+        /* =========================================================
+           BODY
+        ========================================================= */
+        
+        body {
+            font-family:"Inter", Arial, sans-serif;
+            background: radial-gradient( circle at 15% 20%, rgba(255, 59, 48, 0.10), transparent 25%), radial-gradient( circle at 85% 70%, rgba(255, 138, 0, 0.08), transparent 25%), #0a0a0a;
+            color: var(--branco);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        body::before {
+            content:"";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.06;
+            background-image: repeating-linear-gradient( 0deg, transparent 0, transparent 3px, #ffffff 4px);
+            z-index: -1;
+        }
+        /* =========================================================
+           MODO CLARO
+        ========================================================= */
+        
+        body.light {
+            --preto: #f3f3f3;
+            --preto2: #ffffff;
+            --preto3: #eeeeee;
+            --branco: #141414;
+            --cinza: #5e6260;
+            --cinza2: #dedede;
+            --borda: #d5d5d5;
+            background: #f4f4f4;
+        }
+        
+        body.light header {
+            background: rgba(255, 255, 255, 0.92);
+        }
+        
+        body.light .hero-card,
+        body.light .modal-box,
+        body.light .accessibility-panel {
+            background: #ffffff;
+        }
+        
+        body.light .modal-box textarea {
+            background: #f3f3f3;
+            color: #111;
+        }
+        /* =========================================================
+           HEADER
+        ========================================================= */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.90);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--borda);
+        }
+        
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            flex-shrink: 0;
+        }
+        
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 23px;
+            transform: rotate(-3deg);
+            box-shadow: 5px 5px 0 var(--sombra);
+        }
+        
+        .logo-name {
+            font-family:"Permanent Marker", cursive;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        
+        .logo-name span {
+            color: var(--laranja);
+        }
+        
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        nav a::after {
+            content:"";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 3px;
+            background: var(--laranja);
+            transition: 0.3s;
+        }
+        
+        nav a:hover::after,
+        nav a:focus-visible::after {
+            width: 100%;
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            width: 41px;
+            height: 41px;
+            border-radius: 11px;
+            border: 1px solid var(--borda);
+            background: var(--preto2);
+            color: var(--branco);
+            cursor: pointer;
+            font-size: 17px;
+            transition: 0.25s;
+        }
+        
+        .icon-btn:hover,
+        .icon-btn:focus-visible {
+            border-color: var(--laranja);
+            transform: translateY(-3px);
+        }
+        /* =========================================================
+           HERO
+        ========================================================= */
+        
+        .hero {
+            max-width: 1250px;
+            margin: auto;
+            min-height: 680px;
+            padding: 80px 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content:"";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient( circle, rgba(255, 59, 48, 0.15), transparent 65%);
+            filter: blur(20px);
+            pointer-events: none;
+            left: -100px;
+            top: 50px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .street-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1px solid var(--laranja);
+            color: var(--laranja);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transform: rotate(-1deg);
+        }
+        
+        .hero h1 {
+            margin-top: 22px;
+            font-size: clamp(55px, 7vw, 88px);
+            line-height: 0.88;
+            letter-spacing: -4px;
+            text-transform: uppercase;
+        }
+        
+        .hero h1 span {
+            color: var(--laranja);
+            font-family:"Bangers", cursive;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 5px 5px 0 #000;
+        }
+        
+        .hero h1 strong {
+            font-family:"Permanent Marker", cursive;
+            font-weight: 400;
+        }
+        
+        .hero-description {
+            max-width: 570px;
+            margin-top: 28px;
+            color: var(--cinza);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 14px 21px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-weight: 900;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.25s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            box-shadow: 5px 5px 0 #000;
+        }
+        
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 #000;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--branco);
+            border: 1px solid var(--borda);
+        }
+        
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            border-color: var(--laranja);
+        }
+        /* =========================================================
+           HERO CARD
+        ========================================================= */
+        
+        .hero-card {
+            position: relative;
+            background: #111111;
+            border: 1px solid #303030;
+            padding: 14px;
+            border-radius: 25px;
+            transform: rotate(1deg);
+            box-shadow: 12px 12px 0 #000;
+        }
+        
+        .hero-card::before {
+            content:"CANTINA ON";
+            position: absolute;
+            top: -16px;
+            right: 30px;
+            padding: 7px 15px;
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            font-family:"Permanent Marker", cursive;
+            font-size: 12px;
+            transform: rotate(4deg);
+            z-index: 5;
+        }
+        
+        .food-carousel {
+            height: 420px;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .food-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 0.8s ease, transform 4s ease;
+        }
+        
+        .food-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .food-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .food-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( to top, rgba(0, 0, 0, 0.92), transparent 60%);
+        }
+        
+        .food-info {
+            position: absolute;
+            left: 25px;
+            bottom: 25px;
+            z-index: 3;
+        }
+        
+        .food-info small {
+            color: var(--laranja);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .food-info h3 {
+            font-family:"Permanent Marker", cursive;
+            font-size: 30px;
+            margin-top: 5px;
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            right: 22px;
+            bottom: 25px;
+            display: flex;
+            gap: 6px;
+            z-index: 4;
+        }
+        
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 20px;
+            background: #fff8;
+            transition: 0.3s;
+        }
+        
+        .carousel-dot.active {
+            width: 28px;
+            background: var(--laranja);
+        }
+        /* =========================================================
+           STATS
+        ========================================================= */
+        
+        .stats {
+            max-width: 1250px;
+            margin: 0 auto 80px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .stat {
+            padding: 25px;
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat::before {
+            content:"";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient( var(--vermelho), var(--laranja));
+        }
+        
+        .stat-title {
+            color: var(--cinza);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        
+        .stat-value {
+            margin-top: 8px;
+            font-size: 23px;
+            font-weight: 900;
+        }
+        /* =========================================================
+           SEÇÕES
+        ========================================================= */
+        
+        section {
+            max-width: 1250px;
+            margin: 0 auto 100px;
+            padding: 0 25px;
+            scroll-margin-top: 90px;
+        }
+        
+        .section-label {
+            color: var(--laranja);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .section-title {
+            font-family:"Permanent Marker", cursive;
+            font-size: 42px;
+            margin-top: 5px;
+        }
+        /* =========================================================
+           BUSCA
+        ========================================================= */
+        
+        .search {
+            width: 100%;
+            margin: 25px 0;
+            padding: 17px 20px;
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            color: var(--branco);
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .search::placeholder {
+            color: var(--cinza);
+        }
+        
+        .search:focus {
+            border-color: var(--laranja);
+            box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.12);
+        }
+        /* =========================================================
+           MENU
+        ========================================================= */
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+        
+        .day-card {
+            min-width: 0;
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            border-radius: 17px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-8px) rotate(-1deg);
+            border-color: var(--laranja);
+            box-shadow: 7px 7px 0 #000;
+        }
+        
+        .day-content {
+            padding: 12px;
+        }
+        
+        .meal-icon {
+            height: 80px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+            background: linear-gradient( 135deg, #251614, #111111);
+            margin-bottom: 10px;
+        }
+        
+        .day-content h3 {
+            font-size: 16px;
+        }
+        
+        .day-content p {
+            color: var(--laranja);
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-top: 7px;
+        }
+        /* =========================================================
+           MENSAGEM SEM RESULTADOS
+        ========================================================= */
+        
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 30px;
+            text-align: center;
+            color: var(--cinza);
+            border: 1px dashed var(--borda);
+            border-radius: 15px;
+        }
+        
+        .no-results.show {
+            display: block;
+        }
+        /* =========================================================
+           EXPERIÊNCIA
+        ========================================================= */
+        
+        .experience {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .feature {
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            padding: 27px;
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        
+        .feature::after {
+            content:"";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            right: -50px;
+            bottom: -50px;
+            background: var(--laranja);
+            opacity: 0.08;
+            border-radius: 50%;
+        }
+        
+        .feature:hover {
+            transform: translateY(-6px);
+            border-color: var(--laranja);
+        }
+        
+        .feature-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+        
+        .feature h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        /* =========================================================
+           RATING
+        ========================================================= */
+        
+        .rating-box {
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            padding: 45px;
+            text-align: center;
+        }
+        
+        .rating-box p {
+            color: var(--cinza);
+            margin-top: 8px;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .star {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 34px;
+            filter: grayscale(1);
+            transition: 0.2s;
+        }
+        
+        .star.active,
+        .star:hover,
+        .star:focus-visible {
+            filter: grayscale(0);
+            transform: scale(1.2);
+        }
+        /* =========================================================
+           SUGESTÃO
+        ========================================================= */
+        
+        .suggestion {
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            box-shadow: 9px 9px 0 #000;
+        }
+        
+        .suggestion h2 {
+            font-family:"Permanent Marker", cursive;
+            font-size: 32px;
+        }
+        
+        .suggestion p {
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        
+        .suggestion .btn {
+            background: #111111;
+            color: #ffffff;
+        }
+        /* =========================================================
+           EQUIPE
+        ========================================================= */
+        
+        .team {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        
+        .person {
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 17px;
+            transition: 0.3s;
+        }
+        
+        .person:hover {
+            transform: translateY(-6px) rotate(1deg);
+            border-color: var(--laranja);
+        }
+        
+        .avatar {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 13px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            font-weight: 900;
+            box-shadow: 4px 4px 0 #000;
+        }
+        
+        .person p {
+            color: var(--cinza);
+            font-size: 11px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+        /* =========================================================
+           SOBRE
+        ========================================================= */
+        
+        .about {
+            background: var(--preto2);
+            border: 1px solid var(--borda);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .about::before {
+            content:"ON";
+            position: absolute;
+            right: 30px;
+            top: 15px;
+            font-family:"Bangers", cursive;
+            font-size: 100px;
+            color: var(--laranja);
+            opacity: 0.05;
+        }
+        
+        .about p {
+            color: var(--cinza);
+            line-height: 1.9;
+            max-width: 800px;
+        }
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+        
+        footer {
+            border-top: 1px solid var(--borda);
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--cinza);
+            font-size: 12px;
+        }
+        
+        .footer-logo {
+            font-family:"Permanent Marker", cursive;
+            color: var(--laranja);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+        /* =========================================================
+           MODAL
+        ========================================================= */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-box {
+            width: 100%;
+            max-width: 450px;
+            background: #111111;
+            border: 1px solid var(--borda);
+            padding: 30px;
+            border-radius: 20px;
+        }
+        
+        .modal-box h2 {
+            font-family:"Permanent Marker", cursive;
+            color: var(--laranja);
+        }
+        
+        .modal-box p {
+            color: var(--cinza);
+            margin-top: 8px;
+        }
+        
+        .modal-box textarea {
+            width: 100%;
+            min-height: 130px;
+            margin: 18px 0;
+            padding: 15px;
+            background: #080808;
+            color: #ffffff;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .modal-box textarea:focus {
+            border-color: var(--laranja);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        /* =========================================================
+           ACESSIBILIDADE
+        ========================================================= */
+        
+        .accessibility {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 5000;
+        }
+        
+        .accessibility-btn {
+            width: 56px;
+            height: 56px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient( 135deg, var(--vermelho), var(--laranja));
+            color: #ffffff;
+            font-size: 25px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #000;
+        }
+        
+        .accessibility-panel {
+            position: absolute;
+            right: 0;
+            bottom: 70px;
+            width: 280px;
+            background: #111111;
+            border: 1px solid var(--borda);
+            border-radius: 18px;
+            padding: 18px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: 0.3s;
+        }
+        
+        .accessibility-panel.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .accessibility-panel h3 {
+            color: var(--laranja);
+            margin-bottom: 6px;
+        }
+        
+        .accessibility-panel p {
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .accessibility-option {
+            width: 100%;
+            padding: 11px;
+            margin-bottom: 7px;
+            background: #1a1a1a;
+            color: #ffffff;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+        }
+        
+        .accessibility-option:hover,
+        .accessibility-option:focus-visible {
+            border-color: var(--laranja);
+        }
+        /* =========================================================
+           ACESSIBILIDADE EXTRA
+        ========================================================= */
+        
+        body.large-text {
+            font-size: 18px;
+        }
+        
+        body.large-text .hero h1 {
+            font-size: clamp(60px, 8vw, 96px);
+        }
+        
+        body.highlight-links a {
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+        }
+        
+        body.more-spacing p {
+            line-height: 2;
+        }
+        
+        body.readable-font {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        
+        body.high-contrast {
+            filter: contrast(1.35);
+        }
+        
+        body.invert-contrast {
+            filter: invert(1) hue-rotate(180deg);
+        }
+        /* =========================================================
+           RESPONSIVO
+        ========================================================= */
+        
+        @media (max-width: 1100px) {
+            nav {
+                gap: 12px;
+            }
+            nav a {
+                font-size: 10px;
+            }
+        }
+        
+        @media (max-width: 1000px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-card {
+                max-width: 650px;
+                width: 100%;
+                margin: auto;
+            }
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .experience {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .team {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            nav {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 750px) {
+            .navbar {
+                padding: 12px 17px;
+            }
+            .hero {
+                padding: 55px 18px;
+            }
+            .hero h1 {
+                font-size: 53px;
+            }
+            .stats {
+                padding: 0 18px;
+            }
+            section {
+                padding: 0 18px;
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .food-carousel {
+                height: 300px;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .experience {
+                grid-template-columns: 1fr;
+            }
+            .team {
+                grid-template-columns: 1fr 1fr;
+            }
+            .suggestion {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .suggestion .btn {
+                width: 100%;
+            }
+            .section-title {
+                font-size: 34px;
+            }
+            .rating-box {
+                padding: 30px 20px;
+            }
+            .about {
+                padding: 28px 22px;
+            }
+            .accessibility {
+                right: 14px;
+                bottom: 14px;
+            }
+        }
+        
+        @media (max-width: 420px) {
+            .team {
+                grid-template-columns: 1fr;
+            }
+            .logo-name {
+                font-size: 20px;
+            }
+            .hero h1 {
+                font-size: 45px;
+                letter-spacing: -2px;
+            }
+            .food-info h3 {
+                font-size: 25px;
+            }
+        }
+        /* =========================================================
+           REDUÇÃO DE MOVIMENTO
+        ========================================================= */
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header>
+
+        <div class="navbar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    🍔
+                </div>
+
+                <div class="logo-name">
+                    Cantina <span>ON</span>
+                </div>
+
+            </div>
+
+            <nav aria-label="Navegação principal">
+
+                <a href="#inicio">
+                    Início
+                </a>
+
+                <!-- SALGADOS PRIMEIRO -->
+                <a href="#salgados">
+                    Salgados
+                </a>
+
+                <!-- NOVA ABA -->
+                <a href="#salgadinhos">
+                    Salgadinhos
+                </a>
+
+                <a href="#doces">
+                    Doces
+                </a>
+
+                <a href="#bebidas">Bebidas</a>
+
+                <a href="#experiencia">
+                    Experiência
+                </a>
+
+                <a href="#equipe">
+                    Equipe
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+
+                <button class="icon-btn" id="themeButton" type="button" onclick="toggleTheme()" aria-label="Alternar tema" title="Alternar tema">
+
+                    🌙
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <div class="street-label">
+                🔴 CANTINA DIGITAL • 2026
+            </div>
+
+            <h1>
+                SEU<br>
+                <strong>INTERVALO.</strong><br>
+                <span>SEU SABOR.</span>
+            </h1>
+
+            <p class="hero-description">
+                O intervalo ganhou uma nova identidade. Confira o cardápio da cantina, descubra as opções do dia e escolha seu lanche de um jeito rápido, moderno e digital.
+            </p>
+
+            <div class="buttons">
+
+                <!-- BOTÃO SALGADNHOS -->
+                <a href="#salgadinhos" class="btn btn-primary">
+
+                    VER SALGADINHOS →
+
+                </a>
+
+                <!-- NOVO BOTÃO SALGADOS -->
+                <a href="#salgados" class="btn btn-secondary">
+
+                    VER SALGADOS 🥨
+
+                </a>
+
+                <!-- BOTÃO DOCES -->
+                <a href="#doces" class="btn btn-secondary">
+
+                    VER DOCES 🍬
+
+                </a>
+
+                <a href="#bebidas" class="btn btn-secondary">
+                     VER BEBIDAS 🥤
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="food-carousel">
+
+                <div class="food-slide active">
+
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=90" alt="Hambúrguer">
+
+                    <div class="food-overlay"></div>
+
+                    <div class="food-info">
+
+                        <small>
+                            DESTAQUE DA SEMANA
+                        </small>
+
+                        <h3>
+                            🍔 X-Burger
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="food-slide">
+
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=90" alt="Pizza">
+
+                    <div class="food-overlay"></div>
+
+                    <div class="food-info">
+
+                        <small>
+                            OPÇÃO DO DIA
+                        </small>
+
+                        <h3>
+                            🍕 Pizza
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="food-slide">
+
+                    <img src="https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=1200&q=90" alt="Hot Dog">
+
+                    <div class="food-overlay"></div>
+
+                    <div class="food-info">
+
+                        <small>
+                            PARA O INTERVALO
+                        </small>
+
+                        <h3>
+                            🌭 Hot Dog
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="food-slide">
+
+                    <img src="https://blog.duogourmet.com.br/wp-content/uploads/2020/04/coxinha-4161592_1920-scaled-1.jpg" alt="COXINHA">
+
+                    <div class="food-overlay"></div>
+
+                    <div class="food-info">
+
+                        <small>
+                            ACOMPANHAMENTO
+                        </small>
+
+                        <h3>
+                            COXINHA
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="carousel-dots" aria-label="Indicadores do carrossel">
+
+                    <span class="carousel-dot active"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         ESTATÍSTICAS
+    ========================================================= -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-title">
+                🔥 MOVIMENTO
+            </div>
+
+            <div class="stat-value">
+                🟠 BAIXO
+            </div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-title">
+                ⏱️ TEMPO ESTIMADO
+            </div>
+
+            <div class="stat-value">
+                ~ 5 MINUTOS
+            </div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-title">
+                📋 CARDÁPIO
+            </div>
+
+            <div class="stat-value">
+                ATUALIZADO HOJE
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         CARDÁPIO - SALGADOS
+         PRIMEIRA ABA
+    ========================================================= -->
+
+    <section id="salgadinhos">
+
+        <div class="section-label">
+            🥨 CARDÁPIO
+        </div>
+
+        <h2 class="section-title">
+            SALGADINHOS
+        </h2>
+
+        <input class="search" id="searchSalgadinhos" type="search" placeholder="🔎 Procurar nos salgadinhos..." aria-label="Pesquisar salgadinhos">
+
+        <div class="menu-grid" id="menuSalgadinhos">
+
+            <div class="day-card" data-food="fofura">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥨
+                    </div>
+
+                    <h3>
+                        Fofura
+                    </h3>
+
+                    <p>
+                        R$ 5,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class=" day-card" data-food="lobits">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥨
+                    </div>
+
+                    <h3>
+                        Lobits
+                    </h3>
+
+                    <p>
+                        R$ 3,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="ebicen">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍿
+                    </div>
+
+                    <h3>
+                        Ebicen
+                    </h3>
+
+                    <p>
+                        R$ 5,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="ana maria">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🧁
+                    </div>
+
+                    <h3>
+                        Ana Maria
+                    </h3>
+
+                    <p>
+                        R$ 5,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="torcida">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥨
+                    </div>
+
+                    <h3>
+                        Torcida
+                    </h3>
+
+                    <p>
+                        R$ 5,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="biscoito de polvilho">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥨
+                    </div>
+
+                    <h3>
+                        Biscoito de polvilho
+                    </h3>
+
+                    <p>
+                        R$ 7,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="batata 50g">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍟
+                    </div>
+
+                    <h3>
+                        Batata 50g
+                    </h3>
+
+                    <p>
+                        R$ 7,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="cheetos">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🧀
+                    </div>
+
+                    <h3>
+                        Cheetos
+                    </h3>
+
+                    <p>
+                        R$ 6,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="fandangos">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍿
+                    </div>
+
+                    <h3>
+                        Fandangos
+                    </h3>
+
+                    <p>
+                        R$ 6,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="ruffles">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥔
+                    </div>
+
+                    <h3>
+                        Ruffles
+                    </h3>
+
+                    <p>
+                        R$ 6,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="doritos">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🔺
+                    </div>
+
+                    <h3>
+                        Doritos
+                    </h3>
+
+                    <p>
+                        R$ 6,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="cup noodles">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍜
+                    </div>
+
+                    <h3>
+                        Cup Noodles
+                    </h3>
+
+                    <p>
+                        R$ 7,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="no-results" id="noSalgados">
+
+                😕 Nenhum salgado encontrado.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         NOVA ABA - SALGADINHOS
+    ========================================================= -->
+
+    <section id="salgados">
+
+        <div class="section-label">
+            🥐 CARDÁPIO
+        </div>
+
+        <h2 class="section-title">
+            SALGADOS
+        </h2>
+
+        <input class="search" id="searchSalgados" type="search" placeholder="🔎 Procurar nos salgados..." aria-label="Pesquisar salgados">
+
+        <div class="menu-grid" id="menuSalgados">
+
+            <div class="day-card" data-food="pastel">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥟
+                    </div>
+
+                    <h3>
+                        Pastel
+                    </h3>
+
+                    <p>
+                        R$ 8,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="bauru">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥪
+                    </div>
+
+                    <h3>
+                        Bauru
+                    </h3>
+
+                    <p>
+                        R$ 9,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="coxinha frango catupiry">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍗
+                    </div>
+
+                    <h3>
+                        Coxinha frango c/ catupiry
+                    </h3>
+
+                    <p>
+                        R$ 8,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="coxinha frango">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍗
+                    </div>
+
+                    <h3>
+                        Coxinha frango
+                    </h3>
+
+                    <p>
+                        R$ 7,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="esfiha calabresa">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥟
+                    </div>
+
+                    <h3>
+                        Esfiha calabresa
+                    </h3>
+
+                    <p>
+                        R$ 8,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="presunto queijo">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥪
+                    </div>
+
+                    <h3>
+                        Presunto e queijo
+                    </h3>
+
+                    <p>
+                        R$ 8,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="esfiha carne">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥟
+                    </div>
+
+                    <h3>
+                        Esfiha carne
+                    </h3>
+
+                    <p>
+                        R$ 8,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="esfiha frango">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥟
+                    </div>
+
+                    <h3>
+                        Esfiha frango
+                    </h3>
+
+                    <p>
+                        R$ 8,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="croissant escarola">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥐
+                    </div>
+
+                    <h3>
+                        Croissant escarola
+                    </h3>
+
+                    <p>
+                        R$ 8,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="croissant chocolate">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🥐
+                    </div>
+
+                    <h3>
+                        Croissant de chocolate
+                    </h3>
+
+                    <p>
+                        R$ 8,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="pao de queijo">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🧀
+                    </div>
+
+                    <h3>
+                        Pão de queijo
+                    </h3>
+
+                    <p>
+                        R$ 5,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="hamburgao">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍔
+                    </div>
+
+                    <h3>
+                        Hamburgao
+                    </h3>
+
+                    <p>
+                        R$ 8,50
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="day-card" data-food="x salada">
+
+                <div class="day-content">
+
+                    <div class="meal-icon">
+                        🍔
+                    </div>
+
+                    <h3>
+                        X-salada
+                    </h3>
+
+                    <p>
+                        R$ 9,00
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="no-results" id="noSalgadinhos">
+
+                😕 Nenhum salgadinho encontrado.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         CARDÁPIO - DOCES
+    ========================================================= -->
+
+    <section id="doces">
+
+        <div class="section-label">
+            🍬 CARDÁPIO
+        </div>
+
+        <h2 class="section-title">
+            DOCES
+        </h2>
+
+        <input class="search" id="searchDoces" type="search" placeholder="🔎 Procurar nos doces..." aria-label="Pesquisar doces">
+
+        <div class="menu-grid" id="menuDoces">
+
+            <div class="day-card" data-food="balas">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Balas</h3>
+                    <p>4 por R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="chicletes">
+                <div class="day-content">
+                    <div class="meal-icon">🫧</div>
+                    <h3>Chicletes</h3>
+                    <p>4 por R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pirulito">
+                <div class="day-content">
+                    <div class="meal-icon">🍭</div>
+                    <h3>Pirulito</h3>
+                    <p>R$ 0,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="tridente">
+                <div class="day-content">
+                    <div class="meal-icon">🫧</div>
+                    <h3>Tridente</h3>
+                    <p>R$ 3,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="freegels">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Freegels</h3>
+                    <p>R$ 2,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="halls">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Halls</h3>
+                    <p>R$ 3,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="gibi">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Gibi</h3>
+                    <p>R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="chup chup">
+                <div class="day-content">
+                    <div class="meal-icon">🍭</div>
+                    <h3>Chup Chup</h3>
+                    <p>R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="fini">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Fini</h3>
+                    <p>R$ 2,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pacoca">
+                <div class="day-content">
+                    <div class="meal-icon">🥜</div>
+                    <h3>Paçoca</h3>
+                    <p>R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="minty">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Minty</h3>
+                    <p>R$ 3,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="freegels azedinha">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Freegels Azedinha</h3>
+                    <p>R$ 3,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="eucalipto">
+                <div class="day-content">
+                    <div class="meal-icon">🌿</div>
+                    <h3>Bala de Eucalipto</h3>
+                    <p>R$ 2,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="bala de goma">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Bala de goma</h3>
+                    <p>R$ 2,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="bolacha recheada">
+                <div class="day-content">
+                    <div class="meal-icon">🍪</div>
+                    <h3>Bolacha recheada</h3>
+                    <p>R$ 5,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pipoca">
+                <div class="day-content">
+                    <div class="meal-icon">🍿</div>
+                    <h3>Pipoca</h3>
+                    <p>R$ 3,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="fini grande">
+                <div class="day-content">
+                    <div class="meal-icon">🍬</div>
+                    <h3>Fini grande</h3>
+                    <p>R$ 4,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pe de moca">
+                <div class="day-content">
+                    <div class="meal-icon">🥜</div>
+                    <h3>Pé de moça</h3>
+                    <p>R$ 3,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="doce de batata">
+                <div class="day-content">
+                    <div class="meal-icon">🍠</div>
+                    <h3>Doce de batata</h3>
+                    <p>R$ 3,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="moranguete">
+                <div class="day-content">
+                    <div class="meal-icon">🍓</div>
+                    <h3>Moranguete</h3>
+                    <p>R$ 1,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="sonho de valsa">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Sonho de Valsa</h3>
+                    <p>R$ 2,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="trento">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Trento</h3>
+                    <p>R$ 5,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="kit kat">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Kit Kat</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="snickers">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Snickers</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="lacta">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Lacta</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="twix">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Twix</h3>
+                    <p>R$ 3,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="tortuguita">
+                <div class="day-content">
+                    <div class="meal-icon">🍫</div>
+                    <h3>Tortuguita</h3>
+                    <p>R$ 3,50</p>
+                </div>
+            </div>
+
+            <div class="no-results" id="noDoces">
+
+                😕 Nenhum doce encontrado.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+     CARDÁPIO - BEBIDAS
+========================================================= -->
+
+    <section id="bebidas">
+
+        <div class="section-label">
+            🥤 CARDÁPIO
+        </div>
+
+        <h2 class="section-title">
+            BEBIDAS
+        </h2>
+
+        <input class="search" id="searchBebidas" type="search" placeholder="🔎 Procurar nas bebidas..." aria-label="Pesquisar bebidas">
+
+        <div class="menu-grid" id="menuBebidas">
+
+            <div class="day-card" data-food="agua com gas">
+                <div class="day-content">
+                    <div class="meal-icon">💧</div>
+                    <h3>Água c/ gás</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="agua natural">
+                <div class="day-content">
+                    <div class="meal-icon">💧</div>
+                    <h3>Água natural</h3>
+                    <p>R$ 3,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="coca lata">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Coca lata</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="fanta lata">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Fanta lata</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pepsi lata">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Pepsi lata</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="guarana lata">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Guaraná lata</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="schweppes lata">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Schweppes lata</h3>
+                    <p>R$ 7,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="guarana 200 ml">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Guaraná 200 ml</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="coca 200 ml">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Coca 200 ml</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="sprite 200 ml">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Sprite 200 ml</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="fanta 200 ml">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Fanta 200 ml</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="pepsi 200 ml">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Pepsi 200 ml</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="convencao">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Convenção</h3>
+                    <p>R$ 4,50</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="xtapa">
+                <div class="day-content">
+                    <div class="meal-icon">🧃</div>
+                    <h3>Xtapa</h3>
+                    <p>R$ 6,00</p>
+                </div>
+            </div>
+
+            <div class="day-card" data-food="guaraviton">
+                <div class="day-content">
+                    <div class="meal-icon">🥤</div>
+                    <h3>Guaraviton</h3>
+                    <p>R$ 6,00</p>
+                </div>
+            </div>
+
+            <div class="no-results" id="noBebidas">
+                😕 Nenhuma bebida encontrada.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         EXPERIÊNCIA
+    ========================================================= -->
+
+    <section id="experiencia">
+
+        <div class="section-label">
+            ✨ EXPERIÊNCIA
+        </div>
+
+        <h2 class="section-title">
+            MAIS QUE UM LANCHE.
+        </h2>
+
+        <div class="experience">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Na palma da mão
+                </h3>
+
+                <p>
+                    Confira o cardápio pelo celular antes do intervalo.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🔥
+                </div>
+
+                <h3>
+                    Movimento
+                </h3>
+
+                <p>
+                    Descubra se a cantina está tranquila ou movimentada.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    Dê sua nota
+                </h3>
+
+                <p>
+                    Sua opinião ajuda a melhorar a experiência.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Mande uma ideia
+                </h3>
+
+                <p>
+                    Ajude a construir uma cantina cada vez melhor.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         AVALIAÇÃO
+    ========================================================= -->
+
+    <section>
+
+        <div class="rating-box">
+
+            <h2>
+                CURTIU?
+            </h2>
+
+            <p>
+                Avalie sua experiência na Cantina ON.
+            </p>
+
+            <div class="stars" aria-label="Avaliação">
+
+                <button class="star" type="button" onclick="rate(1)" aria-label="1 estrela">
+
+                    ⭐
+
+                </button>
+
+                <button class="star" type="button" onclick="rate(2)" aria-label="2 estrelas">
+
+                    ⭐
+
+                </button>
+
+                <button class="star" type="button" onclick="rate(3)" aria-label="3 estrelas">
+
+                    ⭐
+
+                </button>
+
+                <button class="star" type="button" onclick="rate(4)" aria-label="4 estrelas">
+
+                    ⭐
+
+                </button>
+
+                <button class="star" type="button" onclick="rate(5)" aria-label="5 estrelas">
+
+                    ⭐
+
+                </button>
+
+            </div>
+
+            <p id="ratingText" aria-live="polite">
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         SUGESTÃO
+    ========================================================= -->
+
+    <section>
+
+        <div class="suggestion">
+
+            <div>
+
+                <h2>
+                    TEM UMA IDEIA?
+                </h2>
+
+                <p>
+                    Mande sua sugestão e faça parte dessa mudança.
+                </p>
+
+            </div>
+
+            <button class="btn" type="button" onclick="openModal()">
+
+                MANDAR SUGESTÃO
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         EQUIPE
+    ========================================================= -->
+
+    <section id="equipe">
+
+        <div class="section-label">
+            👥 EQUIPE
+        </div>
+
+        <h2 class="section-title">
+            QUEM FEZ ACONTECER.
+        </h2>
+
+        <div class="team">
+
+            <div class="person">
+
+                <div class="avatar">
+                    MB
+                </div>
+
+                <strong>
+                    Manuelly Barbosa
+                </strong>
+
+                <p>
+                    Documentação/desenvolvimento Back end/Assistência Front-end
+                </p>
+
+            </div>
+
+            <div class="person">
+
+                <div class="avatar">
+                    LH
+                </div>
+
+                <strong>
+                    Luiz Henrique
+                </strong>
+
+                <p>
+                    Desenvolvimento Front-end
+                </p>
+
+            </div>
+
+            <div class="person">
+
+                <div class="avatar">
+                    CD
+                </div>
+
+                <strong>
+                    Cauã Dominguês
+                </strong>
+
+                <p>
+                    Designer/Desenvolvimento Front-end
+                </p>
+
+            </div>
+
+            <div class="person">
+
+                <div class="avatar">
+                    RH
+                </div>
+
+                <strong>
+                    Rodrigo Henrique
+                </strong>
+
+                <p>
+                    Assistência Registros/Assistência Documentação
+                </p>
+
+            </div>
+
+            <div class="person">
+
+                <div class="avatar">
+                    KN
+                </div>
+
+                <strong>
+                    Kayque Nascimento
+                </strong>
+
+                <p>
+                    Registros
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         SOBRE
+    ========================================================= -->
+
+    <section>
+
+        <div class="section-label">
+            ❤️ NOSSA IDEIA
+        </div>
+
+        <h2 class="section-title">
+            POR QUE CRIAMOS?
+        </h2>
+
+        <div class="about">
+
+            <p>
+
+                O <strong>Cantina ON</strong> nasceu com a ideia de transformar a experiência da cantina usando tecnologia.
+
+                <br><br> A proposta é deixar o acesso ao cardápio mais rápido, facilitar a escolha dos alunos e criar uma experiência mais moderna durante o intervalo.
+
+                <br><br> Mais tecnologia. Mais praticidade. Mais personalidade.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            CANTINA ON
+        </div>
+
+        <p>
+            Seu intervalo. Seu sabor. Do seu jeito.
+        </p>
+
+        <p style="margin-top: 8px;">
+            Turma 3°C • Desenvolvimento de Sistemas • 2026
+        </p>
+
+    </footer>
+
+    <!-- =========================================================
+         MODAL DE SUGESTÃO
+    ========================================================= -->
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-box">
+
+            <h2 id="modalTitle">
+                💡 SUA IDEIA
+            </h2>
+
+            <p>
+                O que você gostaria de ver na cantina?
+            </p>
+
+            <textarea id="suggestionText" placeholder="Digite sua sugestão..." aria-label="Digite sua sugestão">
+            </textarea>
+
+            <div class="modal-actions">
+
+                <button class="btn btn-secondary" type="button" onclick="closeModal()">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-primary" type="button" onclick="sendSuggestion()">
+
+                    Enviar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         ACESSIBILIDADE
+    ========================================================= -->
+
+    <div class="accessibility">
+
+        <button class="accessibility-btn" type="button" onclick="toggleAccessibility()" aria-label="Abrir acessibilidade" aria-expanded="false">
+
+            ♿
+
+        </button>
+
+        <div class="accessibility-panel" id="accessibilityPanel">
+
+            <h3>
+                ♿ Acessibilidade
+            </h3>
+
+            <p>
+                Personalize sua experiência.
+            </p>
+
+            <button class="accessibility-option" type="button" onclick="toggleLargeText()">
+
+                🔎 Aumentar texto
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="toggleHighContrast()">
+
+                ⚫ Alto contraste
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="toggleInvert()">
+
+                🌓 Inverter contraste
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="toggleLinks()">
+
+                🔗 Destacar links
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="toggleSpacing()">
+
+                📖 Aumentar espaçamento
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="toggleReadableFont()">
+
+                🅰️ Fonte mais legível
+
+            </button>
+
+            <button class="accessibility-option" type="button" onclick="resetAccessibility()">
+
+                🔄 Restaurar
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+
+    <script>
+        "use strict";
+
+        /* =========================================================
+           TEMA
+        ========================================================= */
+
+        const themeButton =
+            document.getElementById("themeButton");
+
+        function toggleTheme() {
+
+            const isLight =
+                document.body.classList.toggle("light");
+
+            if (themeButton) {
+
+                themeButton.textContent =
+                    isLight ?"☀️" :"🌙";
+
+                themeButton.setAttribute(
+                    "aria-label",
+                    isLight ?
+                    "Ativar tema escuro" :
+                    "Ativar tema claro"
+                );
+
+            }
+
+        }
+
+        /* =========================================================
+           CARROSSEL
+        ========================================================= */
+
+        let slideAtual = 0;
+
+        const slides =
+            document.querySelectorAll(".food-slide");
+
+        const dots =
+            document.querySelectorAll(".carousel-dot");
+
+        function mudarSlide() {
+
+            if (!slides.length) {
+                return;
+            }
+
+            slides[slideAtual]
+                .classList
+                .remove("active");
+
+            if (dots[slideAtual]) {
+
+                dots[slideAtual]
+                    .classList
+                    .remove("active");
+
+            }
+
+            slideAtual++;
+
+            if (slideAtual >= slides.length) {
+                slideAtual = 0;
+            }
+
+            slides[slideAtual]
+                .classList
+                .add("active");
+
+            if (dots[slideAtual]) {
+
+                dots[slideAtual]
+                    .classList
+                    .add("active");
+
+            }
+
+        }
+
+        if (slides.length > 1) {
+
+            setInterval(
+                mudarSlide,
+                3500
+            );
+
+        }
+
+        /* =========================================================
+           NORMALIZAR TEXTO
+        ========================================================= */
+
+        function normalizarTexto(texto) {
+
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(
+                    /[\u0300-\u036f]/g,
+                    ""
+                )
+                .trim();
+
+        }
+
+        /* =========================================================
+           BUSCA GENÉRICA
+        ========================================================= */
+
+        function configurarBusca(
+            inputId,
+            menuId,
+            noResultsId
+        ) {
+
+            const input =
+                document.getElementById(inputId);
+
+            const menu =
+                document.getElementById(menuId);
+
+            const noResults =
+                document.getElementById(noResultsId);
+
+            if (!input || !menu) {
+                return;
+            }
+
+            input.addEventListener(
+                "input",
+                function() {
+
+                    const value =
+                        normalizarTexto(
+                            input.value
+                        );
+
+                    const cards =
+                        menu.querySelectorAll(
+                            ".day-card"
+                        );
+
+                    let resultados = 0;
+
+                    cards.forEach(
+                        function(card) {
+
+                            const food =
+                                normalizarTexto(
+                                    card.getAttribute(
+                                        "data-food"
+                                    ) ||""
+                                );
+
+                            const titleElement =
+                                card.querySelector("h3");
+
+                            const title =
+                                titleElement ?
+                                normalizarTexto(
+                                    titleElement.textContent
+                                ) :
+                                "";
+
+                            const encontrou =
+                                value ==="" ||
+                                food.includes(value) ||
+                                title.includes(value);
+
+                            card.style.display =
+                                encontrou ?
+                                "" :
+                                "none";
+
+                            if (encontrou) {
+                                resultados++;
+                            }
+
+                        }
+                    );
+
+                    if (noResults) {
+
+                        noResults.classList.toggle(
+                            "show",
+                            resultados === 0
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+        /* =========================================================
+           CONFIGURAÇÃO DAS BUSCAS
+        ========================================================= */
+
+        configurarBusca(
+            "searchSalgados",
+            "menuSalgados",
+            "noSalgados"
+        );
+
+        configurarBusca(
+            "searchSalgadinhos",
+            "menuSalgadinhos",
+            "noSalgadinhos"
+        );
+
+        configurarBusca(
+            "searchDoces",
+            "menuDoces",
+            "noDoces"
+        );
+        configurarBusca(
+            "searchBebidas",
+            "menuBebidas",
+            "noBebidas"
+        )
+
+        /* =========================================================
+           AVALIAÇÃO
+        ========================================================= */
+
+        function rate(number) {
+
+            const stars =
+                document.querySelectorAll(".star");
+
+            stars.forEach(
+                function(star, index) {
+
+                    star.classList.toggle(
+                        "active",
+                        index < number
+                    );
+
+                }
+            );
+
+            const messages = {
+
+                1:"Vamos melhorar! 😕",
+
+                2:"Obrigado pela opinião! 🙂",
+
+                3:"Foi bom! 😐",
+
+                4:"Que bom que curtiu! 😄",
+
+                5:"Aí sim! 🔥"
+
+            };
+
+            const ratingText =
+                document.getElementById(
+                    "ratingText"
+                );
+
+            if (ratingText) {
+
+                ratingText.textContent =
+                    messages[number] ||"";
+
+            }
+
+        }
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        const modal =
+            document.getElementById("modal");
+
+        const suggestionText =
+            document.getElementById(
+                "suggestionText"
+            );
+
+        function openModal() {
+
+            if (!modal) {
+                return;
+            }
+
+            modal.classList.add("show");
+
+            document.body.style.overflow =
+                "hidden";
+
+            if (suggestionText) {
+
+                setTimeout(
+                    function() {
+
+                        suggestionText.focus();
+
+                    },
+                    100
+                );
+
+            }
+
+        }
+
+        function closeModal() {
+
+            if (!modal) {
+                return;
+            }
+
+            modal.classList.remove("show");
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+        function sendSuggestion() {
+
+            if (!suggestionText) {
+                return;
+            }
+
+            const text =
+                suggestionText.value.trim();
+
+            if (!text) {
+
+                alert(
+                    "Digite uma sugestão primeiro."
+                );
+
+                suggestionText.focus();
+
+                return;
+
+            }
+
+            alert(
+                "Sugestão enviada! ❤️"
+            );
+
+            suggestionText.value ="";
+
+            closeModal();
+
+        }
+
+        /* =========================================================
+           FECHAR MODAL CLICANDO FORA
+        ========================================================= */
+
+        if (modal) {
+
+            modal.addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        event.target === modal
+                    ) {
+
+                        closeModal();
+
+                    }
+
+                }
+            );
+
+        }
+
+        /* =========================================================
+           ACESSIBILIDADE
+        ========================================================= */
+
+        const accessibilityPanel =
+            document.getElementById(
+                "accessibilityPanel"
+            );
+
+        const accessibilityButton =
+            document.querySelector(
+                ".accessibility-btn"
+            );
+
+        function toggleAccessibility() {
+
+            if (!accessibilityPanel) {
+                return;
+            }
+
+            const isOpen =
+                accessibilityPanel
+                .classList
+                .toggle("show");
+
+            if (accessibilityButton) {
+
+                accessibilityButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+            }
+
+        }
+
+        function toggleLargeText() {
+
+            document.body
+                .classList
+                .toggle("large-text");
+
+        }
+
+        function toggleHighContrast() {
+
+            document.body
+                .classList
+                .toggle("high-contrast");
+
+        }
+
+        function toggleInvert() {
+
+            document.body
+                .classList
+                .toggle("invert-contrast");
+
+        }
+
+        function toggleLinks() {
+
+            document.body
+                .classList
+                .toggle("highlight-links");
+
+        }
+
+        function toggleSpacing() {
+
+            document.body
+                .classList
+                .toggle("more-spacing");
+
+        }
+
+        function toggleReadableFont() {
+
+            document.body
+                .classList
+                .toggle("readable-font");
+
+        }
+
+        function resetAccessibility() {
+
+            document.body.classList.remove(
+                "large-text",
+                "high-contrast",
+                "invert-contrast",
+                "highlight-links",
+                "more-spacing",
+                "readable-font"
+            );
+
+        }
+
+        /* =========================================================
+           ESC FECHA MODAL E ACESSIBILIDADE
+        ========================================================= */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key ==="Escape") {
+
+                    closeModal();
+
+                    if (accessibilityPanel) {
+
+                        accessibilityPanel
+                            .classList
+                            .remove("show");
+
+                    }
+
+                    if (accessibilityButton) {
+
+                        accessibilityButton
+                            .setAttribute(
+                                "aria-expanded",
+                                "false"
+                            );
+
+                    }
+
+                }
+
+            }
+        );
+
+        /* =========================================================
+           FECHAR ACESSIBILIDADE AO CLICAR FORA
+        ========================================================= */
+
+        document.addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    accessibilityPanel &&
+                    accessibilityButton &&
+                    !accessibilityPanel.contains(
+                        event.target
+                    ) &&
+                    !accessibilityButton.contains(
+                        event.target
+                    )
+                ) {
+
+                    accessibilityPanel
+                        .classList
+                        .remove("show");
+
+                    accessibilityButton
+                        .setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                }
+
+            }
+        );
+    </script>
+
+</body>
+
+</html>
